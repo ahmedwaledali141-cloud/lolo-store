@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>لوحة التحكم — Lolo Store</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23221e1b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='38' font-weight='700' fill='%23faf8f5'%3EL%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <header class="admin-header">
+    <div class="container header-inner">
+      <div class="brand-wrap">
+        <span class="brand-name" lang="en" dir="ltr">Lolo Store</span>
+        <span class="brand-badge">لوحة التحكم</span>
+      </div>
+      <a class="view-store-btn" href="./" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+          <polyline points="15 3 21 3 21 9" />
+          <line x1="10" y1="14" x2="21" y2="3" />
+        </svg>
+        <span>عرض المتجر</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <!-- Connection card (GitHub Token stored ONLY locally in owner's browser) -->
+    <section class="panel connection-panel" aria-label="ربط النشر التلقائي">
+      <div class="panel-header-row">
+        <div>
+          <h1 class="panel-title">ربط الحفظ التلقائي</h1>
+          <p class="panel-subtitle">المفتاح بيتحفظ في جهازك بس عشان إنت لوحدك اللي تقدر تعدّل المتجر.</p>
+        </div>
+        <span id="connection-status" class="status-pill is-disconnected">غير متصل</span>
+      </div>
+
+      <div id="token-form-wrap">
+        <div class="input-row">
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="gh-token-input"
+              class="field-input"
+              placeholder="الصق GitHub Token هنا (github_pat_...)"
+              autocomplete="off"
+              spellcheck="false"
+              dir="ltr"
+            />
+            <button type="button" id="toggle-token-vis" class="icon-btn" aria-label="إظهار أو إخفاء المفتاح">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+          <button type="button" id="save-token-btn" class="btn btn-primary">حفظ وتجربة الاتصال</button>
+        </div>
+
+        <details class="help-details">
+          <summary>إزاي أجيب المفتاح السري في دقيقة واحدة؟</summary>
+          <ol class="help-steps">
+            <li>
+              افتح صفحة إنشاء المفتاح في GitHub:
+              <a href="https://github.com/settings/tokens/new?description=Lolo%20Store%20Admin&amp;scopes=repo" target="_blank" rel="noopener noreferrer" dir="ltr">Create Classic Token</a>
+              (أو استخدم Fine-grained token).
+            </li>
+            <li>لو بتعمل Classic Token: سيب خيار <strong>repo</strong> متعلّم عليه، أو لو Fine-grained: اختار <strong>lolo-store</strong> وخلي <strong>Contents</strong> على <strong>Read and write</strong>.</li>
+            <li>اختار مدة الصلاحية (مثلاً 90 يوم أو بدون انتهاء لو متاح) واضغط <strong>Generate token</strong>.</li>
+            <li>انسخ الكود اللي هيظهر والصقه فوق، واضغط <strong>«حفظ وتجربة الاتصال»</strong> — هتعمل الخطوة دي مرة واحدة بس على موبايلك!</li>
+          </ol>
+        </details>
+
+        <details class="help-details advanced-details">
+          <summary>إعدادات المستودع (متقدمة)</summary>
+          <div class="grid-2">
+            <label class="field">
+              <span class="field-label">اسم المستودع (owner/repo)</span>
+              <input type="text" id="gh-repo-input" class="field-input" value="ahmedwaledali141-cloud/lolo-store" dir="ltr" />
+            </label>
+            <label class="field">
+              <span class="field-label">الفرع (Branch)</span>
+              <input type="text" id="gh-branch-input" class="field-input" value="main" dir="ltr" />
+            </label>
+          </div>
+        </details>
+      </div>
+
+      <div id="connected-bar" class="connected-bar" hidden>
+        <span id="connected-info" class="connected-info"></span>
+        <div class="connected-actions">
+          <button type="button" id="refresh-data-btn" class="btn btn-secondary btn-sm">تحديث البيانات</button>
+          <button type="button" id="logout-token-btn" class="btn btn-ghost-danger btn-sm">مسح المفتاح</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Tabs -->
+    <div class="admin-tabs" role="tablist" aria-label="أقسام لوحة التحكم">
+      <button type="button" role="tab" class="admin-tab is-active" data-tab="products" aria-selected="true">المنتجات</button>
+      <button type="button" role="tab" class="admin-tab" data-tab="categories" aria-selected="false">الأقسام</button>
+      <button type="button" role="tab" class="admin-tab" data-tab="settings" aria-selected="false">الإعدادات</button>
+    </div>
+
+    <!-- Tab 1: Products -->
+    <section id="tab-products" class="tab-panel" role="tabpanel">
+      <div class="panel form-panel" id="product-form-panel">
+        <div class="panel-header-row">
+          <h2 id="form-heading" class="panel-title">إضافة منتج جديد</h2>
+          <button type="button" id="cancel-edit-btn" class="btn btn-secondary btn-sm" hidden>إلغاء التعديل</button>
+        </div>
+
+        <form id="product-form" class="product-form" novalidate>
+          <!-- Image Picker with auto square resize & crop -->
+          <div class="image-picker-wrap">
+            <div class="image-preview-box" id="image-preview-box">
+              <div id="image-preview-placeholder" class="preview-placeholder">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <polyline points="21 15 16 10 5 21" />
+                </svg>
+                <span>صورة المنتج</span>
+              </div>
+              <img id="image-preview-img" alt="معاينة الصورة" hidden />
+            </div>
+
+            <div class="image-picker-controls">
+              <label for="product-image-input" class="btn btn-secondary upload-label">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                <span>اختار صورة من الموبايل / الجهاز</span>
+              </label>
+              <input type="file" id="product-image-input" accept="image/*" hidden />
+              <p class="field-hint">أي صورة هتتقص مربعة وتتصغر أوتوماتيك عشان تطلع شيك وسريعة في المتجر.</p>
+              <button type="button" id="clear-image-btn" class="btn btn-ghost-danger btn-sm" hidden>إزالة الصورة</button>
+            </div>
+          </div>
+
+          <div class="grid-form">
+            <label class="field field-full">
+              <span class="field-label">اسم المنتج</span>
+              <input
+                type="text"
+                id="product-name-input"
+                class="field-input"
+                placeholder="مثال: فستان كتان صيفي"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span class="field-label">السعر (بالجنيه)</span>
+              <input
+                type="number"
+                id="product-price-input"
+                class="field-input"
+                placeholder="مثال: 650"
+                min="0"
+                step="1"
+                inputmode="numeric"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span class="field-label">القسم</span>
+              <select id="product-category-select" class="field-input"></select>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submit-product-btn" class="btn btn-success btn-lg">
+              حفظ ونشر على المتجر
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Existing Products List -->
+      <div class="panel">
+        <div class="panel-header-row list-header">
+          <h2 class="panel-title">المنتجات الموجودة <span id="admin-products-count" class="count-chip">0</span></h2>
+          <input
+            type="search"
+            id="search-products-input"
+            class="field-input search-input"
+            placeholder="دور على منتج..."
+          />
+        </div>
+
+        <div id="admin-products-list" class="admin-products-list"></div>
+        <p id="products-empty-msg" class="empty-msg" hidden>لسه مفيش منتجات مطابقة.</p>
+
+        <div class="backup-row">
+          <button type="button" id="download-json-btn" class="btn btn-secondary btn-sm">تحميل نسخة احتياطية (products.json)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Categories -->
+    <section id="tab-categories" class="tab-panel" role="tabpanel" hidden>
+      <div class="panel">
+        <h2 class="panel-title">إدارة الأقسام</h2>
+        <p class="panel-subtitle">الأقسام دي بتظهر كـ تابات فوق الصفحة الرئيسية.</p>
+
+        <form id="add-category-form" class="add-cat-row" novalidate>
+          <input
+            type="text"
+            id="new-category-input"
+            class="field-input"
+            placeholder="اسم القسم الجديد (مثال: شوزات)"
+            required
+          />
+          <button type="submit" id="add-category-btn" class="btn btn-success">إضافة القسم</button>
+        </form>
+
+        <ul id="admin-categories-list" class="categories-list"></ul>
+      </div>
+    </section>
+
+    <!-- Tab 3: Settings -->
+    <section id="tab-settings" class="tab-panel" role="tabpanel" hidden>
+      <div class="panel">
+        <h2 class="panel-title">إعدادات الواتساب</h2>
+        <p class="panel-subtitle">الرقم ده <strong>مش بيظهر على الصفحة</strong> للزوار — بيُستخدم بس لما العميل يضغط «اطلب على واتساب».</p>
+
+        <form id="whatsapp-form" class="settings-form" novalidate>
+          <label class="field">
+            <span class="field-label">رقم الواتساب (بكود الدولة)</span>
+            <input
+              type="tel"
+              id="whatsapp-number-input"
+              class="field-input"
+              placeholder="مثال: +201044976724"
+              dir="ltr"
+            />
+            <span class="field-hint">اكتب الرقم بكود الدولة زي <code>+2010...</code>. لو سيبته فاضي زرار الطلب هيتعطّل.</span>
+          </label>
+          <button type="submit" id="save-whatsapp-btn" class="btn btn-success">حفظ رقم الواتساب ونشره</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title">نصيحة لتصوير المنتجات</h2>
+        <ul class="tips-list">
+          <li>صوّر المنتج جنب شباك في نور طبيعي من غير فلاش.</li>
+          <li>خلّي الخلفية سادة وفاتحة (حيطة بيضاء، قماشة بيج، أو رخامة).</li>
+          <li>سيب مسافة بسيطة حوالين المنتج عشان لما الصورة تتقص مربعة يظهر كله بوضوح.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="admin.js" defer></script>
+</body>
+</html>

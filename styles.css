@@ -102,40 +102,6 @@ body {
   color: var(--ink-secondary);
 }
 
-.whatsapp-display {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  background-color: var(--surface-muted);
-  color: var(--ink);
-  font-size: 0.875rem;
-  font-weight: 600;
-  max-width: 100%;
-}
-
-.whatsapp-display .wa-icon {
-  color: var(--wa-green);
-  flex-shrink: 0;
-}
-
-.whatsapp-display.is-empty .wa-icon {
-  color: var(--ink-subtle);
-}
-
-.whatsapp-display .wa-label {
-  color: var(--ink-secondary);
-  font-weight: 500;
-}
-
-.whatsapp-display .wa-number {
-  font-variant-numeric: tabular-nums;
-  user-select: all;
-  white-space: nowrap;
-}
-
 /* Sticky category tabs */
 .categories-bar {
   position: sticky;
@@ -431,18 +397,8 @@ body {
     padding-inline: 24px;
   }
 
-  .header-inner {
-    flex-direction: row;
-    justify-content: space-between;
-    text-align: start;
-  }
-
-  .brand-group {
-    align-items: flex-start;
-  }
-
   .tabs-scroll {
-    justify-content: flex-start;
+    justify-content: center;
     gap: 8px;
   }
 

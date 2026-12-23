@@ -4,8 +4,6 @@ const WHATSAPP_NUMBER = "+201044976724";
 
 const ALL_CATEGORY = "الكل";
 
-const headerWhatsappEl = document.getElementById("header-whatsapp");
-const headerWhatsappTextEl = document.getElementById("header-whatsapp-text");
 const categoryTabsEl = document.getElementById("category-tabs");
 const productsGridEl = document.getElementById("products-grid");
 const resultsTitleEl = document.getElementById("results-title");
@@ -20,22 +18,6 @@ const state = {
 
 function getSanitizedWhatsappNumber() {
   return String(WHATSAPP_NUMBER || "").replace(/\D/g, "");
-}
-
-function updateHeaderWhatsapp() {
-  const displayNumber = String(WHATSAPP_NUMBER || "").trim();
-  const digits = getSanitizedWhatsappNumber();
-
-  if (!digits) {
-    headerWhatsappEl.classList.add("is-empty");
-    headerWhatsappTextEl.removeAttribute("dir");
-    headerWhatsappTextEl.textContent = "لم يُضف الرقم بعد";
-    return;
-  }
-
-  headerWhatsappEl.classList.remove("is-empty");
-  headerWhatsappTextEl.setAttribute("dir", "ltr");
-  headerWhatsappTextEl.textContent = displayNumber;
 }
 
 function createWhatsappIcon() {
@@ -259,8 +241,6 @@ async function loadJson(path) {
 }
 
 async function init() {
-  updateHeaderWhatsapp();
-
   try {
     const [categoriesData, productsData] = await Promise.all([
       loadJson("categories.json"),
