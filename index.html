@@ -1,67 +1,497 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!doctype html>
+<html lang="ar-EG" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lolo Store</title>
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23221e1b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='38' font-weight='700' fill='%23faf8f5'%3EL%3C/text%3E%3C/svg%3E"
-  />
-  <meta
-    name="description"
-    content="كتالوج منتجات Lolo Store — اختاري اللي يعجبك من اللبس والشنط والاكسسوارات واللانجيري واطلبيه بسهولة على واتساب."
-  />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Lolo Store</title>
+<meta name="theme-color" content="#fbf9f6" />
+<meta name="description" content="Lolo Store — لبس وشنط وإكسسوارات. الطلب على واتساب." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a1712'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='34' fill='%23c9a86a' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#fbf9f6;
+    --card:#ffffff;
+    --ink:#1a1712;
+    --ink-soft:#4b453c;
+    --muted:#948b7f;
+    --line:#ece5da;
+    --gold:#b08d57;
+    --gold-soft:#c9a86a;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(26,23,18,.04), 0 16px 34px -20px rgba(26,23,18,.28);
+    --shadow-hi:0 2px 5px rgba(26,23,18,.05), 0 28px 48px -24px rgba(26,23,18,.34);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-weight:400;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+  }
+  .wrap{width:100%;max-width:1080px;margin-inline:auto;padding-inline:18px}
+  @media (min-width:900px){ .wrap{padding-inline:32px} }
 
-  <!-- Google Fonts: Playfair Display for chic English brand name & Cairo for crisp Arabic UI -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
-    rel="stylesheet"
-  />
+  /* ================= HERO ================= */
+  .hero{
+    padding:52px 0 26px;
+    text-align:center;
+    background:
+      radial-gradient(120% 90% at 50% -30%, #ffffff 0%, rgba(255,255,255,0) 62%),
+      var(--bg);
+  }
+  .wordmark{
+    font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+    font-weight:500;
+    font-size:clamp(42px, 12vw, 68px);
+    line-height:1;
+    letter-spacing:.09em;
+    margin:0;
+    color:var(--ink);
+  }
+  .rule{
+    width:56px;height:1px;
+    background:var(--gold);
+    margin:20px auto 16px;
+    position:relative;
+  }
+  .rule::before,.rule::after{
+    content:"";position:absolute;top:-2px;width:5px;height:5px;
+    border:1px solid var(--gold);transform:rotate(45deg);
+  }
+  .rule::before{inset-inline-start:-14px}
+  .rule::after{inset-inline-end:-14px}
+  .tagline{
+    margin:0;font-size:13px;font-weight:400;color:var(--muted);
+    letter-spacing:.04em;
+  }
+  @media (min-width:900px){
+    .hero{padding:72px 0 34px}
+    .tagline{font-size:14px}
+  }
 
-  <link rel="stylesheet" href="styles.css" />
+  /* ================= TABS ================= */
+  .tabs{
+    position:sticky;top:0;z-index:30;
+    background:rgba(251,249,246,.88);
+    -webkit-backdrop-filter:saturate(140%) blur(14px);
+    backdrop-filter:saturate(140%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .tabs-inner{
+    display:flex;align-items:center;
+    gap:26px;
+    overflow-x:auto;
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+    padding-block:2px;
+    scroll-padding-inline:18px;
+  }
+  .tabs-inner::-webkit-scrollbar{display:none}
+  .tab{
+    position:relative;
+    flex:0 0 auto;
+    background:none;border:0;
+    padding:15px 0 14px;
+    font-family:inherit;
+    font-size:13.5px;
+    font-weight:600;
+    letter-spacing:.01em;
+    color:var(--muted);
+    cursor:pointer;
+    white-space:nowrap;
+    transition:color .25s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .tab::after{
+    content:"";position:absolute;
+    inset-inline:0;bottom:6px;height:1.5px;
+    background:var(--gold);
+    transform:scaleX(0);
+    transform-origin:center;
+    transition:transform .3s cubic-bezier(.2,.7,.3,1);
+  }
+  .tab:hover{color:var(--ink-soft)}
+  .tab[aria-pressed="true"]{color:var(--ink)}
+  .tab[aria-pressed="true"]::after{transform:scaleX(1)}
+
+  /* ================= SECTION HEAD ================= */
+  .section-head{
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+    padding:26px 0 2px;
+  }
+  .section-head h2{
+    margin:0;font-size:15px;font-weight:700;letter-spacing:.01em;
+  }
+  .section-head .count{
+    font-size:11.5px;color:var(--muted);letter-spacing:.06em;
+  }
+
+  /* ================= GRID ================= */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+    padding:14px 0 46px;
+  }
+  @media (min-width:700px){ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px} }
+  @media (min-width:1040px){ .grid{gap:26px} }
+
+  .card{
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    transition:transform .45s cubic-bezier(.2,.7,.3,1), box-shadow .45s cubic-bezier(.2,.7,.3,1);
+    animation:rise .55s cubic-bezier(.2,.7,.3,1) both;
+  }
+  @media (hover:hover){
+    .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hi)}
+    .card:hover .thumb img{transform:scale(1.05)}
+    .card:hover .order{background:var(--gold);color:#20190f}
+  }
+  @keyframes rise{
+    from{opacity:0;transform:translateY(12px)}
+    to{opacity:1;transform:none}
+  }
+
+  .thumb{position:relative;aspect-ratio:1/1;background:#f0ebe3;overflow:hidden}
+  .thumb img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    transition:transform .7s cubic-bezier(.2,.7,.3,1);
+  }
+  .thumb.empty{display:grid;place-items:center;background:#efe9e0;color:#c3b9ac}
+  .thumb.empty svg{width:26%;height:26%}
+
+  .card-body{padding:13px 13px 15px;display:flex;flex-direction:column;gap:5px;flex:1}
+  @media (min-width:640px){ .card-body{padding:15px 15px 17px} }
+  .p-name{
+    margin:0;font-size:13.5px;font-weight:600;line-height:1.5;color:var(--ink);
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    min-height:3em;
+  }
+  .p-price{margin:0;font-size:15px;font-weight:700;letter-spacing:.01em;color:var(--ink)}
+  .p-price .cur{font-size:11px;font-weight:500;color:var(--muted);margin-inline-start:5px;letter-spacing:.04em}
+
+  .order{
+    margin-top:11px;
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    background:var(--ink);color:#fff;text-decoration:none;
+    font-family:inherit;font-size:12.5px;font-weight:600;letter-spacing:.02em;
+    padding:12px 8px;border-radius:10px;border:0;
+    transition:background .3s ease,color .3s ease;
+  }
+  .order svg{width:15px;height:15px;flex:0 0 auto;opacity:.92}
+  .order:active{transform:scale(.99)}
+  .order[aria-disabled="true"]{background:#d7d0c5;color:#fff;pointer-events:none}
+
+  /* ================= STATES ================= */
+  .notice{
+    margin:0 0 6px;padding:14px 16px;border-radius:12px;
+    background:#fff;border:1px solid var(--line);
+    color:var(--ink-soft);font-size:13px;line-height:1.7;
+  }
+  .notice.err{background:#fff7f5;border-color:#f2dcd6;color:#8a4030}
+  .empty-state{
+    grid-column:1 / -1;text-align:center;color:var(--muted);
+    font-size:13.5px;padding:64px 10px;letter-spacing:.02em;
+  }
+  .skeleton{
+    background:linear-gradient(100deg,#f2ede6 20%,#f8f4ee 40%,#f2ede6 60%);
+    background-size:200% 100%;
+    border-radius:var(--radius);
+    aspect-ratio:3/4;
+    animation:sheen 1.4s linear infinite;
+  }
+  @keyframes sheen{from{background-position:120% 0}to{background-position:-20% 0}}
+
+  /* ================= FOOTER ================= */
+  footer{
+    margin-top:auto;
+    border-top:1px solid var(--line);
+    padding:34px 0 42px;
+    text-align:center;
+  }
+  .foot-brand{
+    font-family:"Cormorant Garamond",Georgia,serif;
+    font-size:19px;letter-spacing:.16em;color:var(--ink);
+    display:block;margin-bottom:6px;
+  }
+  .foot-line{font-size:11.5px;color:var(--muted);letter-spacing:.05em}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand-group">
-        <h1 class="brand-name" lang="en" dir="ltr">Lolo Store</h1>
-        <p class="brand-tagline">اختاري اللي يعجبك واطلبيه بسهولة على واتساب</p>
-      </div>
-    </div>
-  </header>
 
-  <nav class="categories-bar" aria-label="أقسام المنتجات">
-    <div class="container categories-inner">
-      <div class="tabs-scroll" id="category-tabs" role="tablist" aria-label="تصفية حسب القسم"></div>
-    </div>
-  </nav>
+<header class="hero">
+  <div class="wrap">
+    <h1 class="wordmark">Lolo Store</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="tagline">لبس وشنط وإكسسوارات مختارة، والطلب على واتساب</p>
+  </div>
+</header>
 
-  <main class="container main-content">
-    <div class="catalog-meta" aria-live="polite">
-      <span id="results-title" class="results-title">الكل</span>
-      <span id="results-count" class="results-count"></span>
-    </div>
+<nav class="tabs" aria-label="أقسام المتجر">
+  <div class="wrap">
+    <div class="tabs-inner" id="cats"></div>
+  </div>
+</nav>
 
-    <section
-      id="products-grid"
-      class="products-grid"
-      aria-label="المنتجات"
-    ></section>
+<main class="wrap">
+  <div class="section-head">
+    <h2 id="secTitle">كل المنتجات</h2>
+    <span class="count" id="secCount"></span>
+  </div>
+  <p class="notice" id="status" hidden></p>
+  <section class="grid" id="grid" aria-live="polite"></section>
+</main>
 
-    <p id="status-message" class="status-message" hidden></p>
-  </main>
+<footer>
+  <div class="wrap">
+    <span class="foot-brand">Lolo Store</span>
+    <div class="foot-line">الطلب كله على واتساب، اختار المنتج وابعتلنا.</div>
+  </div>
+</footer>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span class="footer-brand" lang="en" dir="ltr">Lolo Store</span>
-      <span class="footer-note">الطلب بيتم مباشرة عن طريق واتساب</span>
-    </div>
-  </footer>
+<script>
+(function () {
+  'use strict';
 
-  <script src="script.js" defer></script>
+  var state = { products: [], categories: [], config: {} };
+  var activeCat = 'الكل';
+
+  var gridEl = document.getElementById('grid');
+  var catsEl = document.getElementById('cats');
+  var statusEl = document.getElementById('status');
+  var secTitle = document.getElementById('secTitle');
+  var secCount = document.getElementById('secCount');
+
+  /* ---------- helpers ---------- */
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+  function money(v) {
+    var n = Number(v);
+    if (!isFinite(n)) return String(v === undefined || v === null ? '' : v);
+    return n.toLocaleString('en-US', { maximumFractionDigits: 0 });
+  }
+  function asArray(d) {
+    if (Array.isArray(d)) return d;
+    if (d && Array.isArray(d.products)) return d.products;
+    return [];
+  }
+  function asCats(d) {
+    var raw = Array.isArray(d) ? d : (d && Array.isArray(d.categories) ? d.categories : []);
+    return raw.map(function (x) {
+      if (typeof x === 'string') return x.trim();
+      if (x && typeof x === 'object') return String(x.name || x.title || '').trim();
+      return '';
+    }).filter(Boolean);
+  }
+  function waNumber() {
+    var raw = state.config && state.config.whatsapp ? String(state.config.whatsapp) : '';
+    var digits = raw.replace(/[^0-9]/g, '');
+    if (digits.indexOf('00') === 0) digits = digits.slice(2);
+    return digits;
+  }
+  function waHref(name, price) {
+    var num = waNumber();
+    if (!num) return null;
+    var msg = 'عايز أطلب: ' + name + ' - السعر: ' + money(price) + ' جنيه';
+    return 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
+  }
+  function waIcon() {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    var p1 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p1.setAttribute('fill', 'currentColor');
+    p1.setAttribute('d', 'M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.2-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.6.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.5-.4-.5-.6-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 1.9 3 4.7 4.1 2.3.9 2.8.7 3.3.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3z');
+    var p2 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p2.setAttribute('fill', 'currentColor');
+    p2.setAttribute('d', 'M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.3-1.4c1.4.7 3 1.1 4.7 1.1 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3C4 15 3.6 13.5 3.6 12 3.6 7.4 7.4 3.6 12 3.6S20.4 7.4 20.4 12 16.6 20.2 12 20.2z');
+    svg.appendChild(p1); svg.appendChild(p2);
+    return svg;
+  }
+  function placeholderThumb() {
+    var d = el('div', 'thumb empty');
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '1.1');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    var r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    r.setAttribute('x', '3'); r.setAttribute('y', '4'); r.setAttribute('width', '18'); r.setAttribute('height', '16'); r.setAttribute('rx', '3');
+    var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', '8.5'); c.setAttribute('cy', '9.5'); c.setAttribute('r', '1.5');
+    var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', 'M21 16l-4.6-4.4L7 20');
+    svg.appendChild(r); svg.appendChild(c); svg.appendChild(p);
+    d.appendChild(svg);
+    d.setAttribute('aria-label', 'مفيش صورة للمنتج');
+    return d;
+  }
+
+  /* ---------- render ---------- */
+  function renderCats() {
+    catsEl.textContent = '';
+    var list = ['الكل'].concat(state.categories.filter(function (c) { return c !== 'الكل'; }));
+    list.forEach(function (cat) {
+      var b = el('button', 'tab', cat);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', cat === activeCat ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        if (cat === activeCat) return;
+        activeCat = cat;
+        renderCats();
+        renderGrid();
+      });
+      catsEl.appendChild(b);
+    });
+  }
+
+  function renderGrid() {
+    gridEl.textContent = '';
+
+    var items = state.products.filter(function (p) {
+      return activeCat === 'الكل' || String(p.category || '') === activeCat;
+    });
+
+    secTitle.textContent = activeCat === 'الكل' ? 'كل المنتجات' : activeCat;
+    secCount.textContent = items.length ? items.length + ' منتج' : '';
+
+    if (!items.length) {
+      gridEl.appendChild(el('div', 'empty-state', 'مفيش منتجات في القسم ده لسه.'));
+      return;
+    }
+
+    items.forEach(function (p, idx) {
+      var card = el('article', 'card');
+      card.style.animationDelay = Math.min(idx * 45, 270) + 'ms';
+
+      var name = String(p.name || 'منتج');
+      var img = p.image ? String(p.image) : '';
+
+      var thumb;
+      if (img) {
+        thumb = el('div', 'thumb');
+        var i = document.createElement('img');
+        i.src = img;
+        i.alt = name;
+        i.loading = idx < 4 ? 'eager' : 'lazy';
+        i.decoding = 'async';
+        i.addEventListener('error', function () {
+          var fallback = placeholderThumb();
+          if (thumb.parentNode) thumb.parentNode.replaceChild(fallback, thumb);
+        });
+        thumb.appendChild(i);
+      } else {
+        thumb = placeholderThumb();
+      }
+      card.appendChild(thumb);
+
+      var body = el('div', 'card-body');
+      body.appendChild(el('h3', 'p-name', name));
+
+      var price = el('p', 'p-price', money(p.price));
+      price.appendChild(el('span', 'cur', 'جنيه'));
+      body.appendChild(price);
+
+      var href = waHref(name, p.price);
+      var a = document.createElement('a');
+      a.className = 'order';
+      if (href) {
+        a.href = href;
+        a.target = '_blank';
+        a.rel = 'noopener';
+      } else {
+        a.setAttribute('href', '#');
+        a.setAttribute('aria-disabled', 'true');
+        a.addEventListener('click', function (ev) { ev.preventDefault(); });
+      }
+      a.appendChild(waIcon());
+      a.appendChild(el('span', null, 'اطلب على واتساب'));
+      body.appendChild(a);
+
+      card.appendChild(body);
+      gridEl.appendChild(card);
+    });
+  }
+
+  function showStatus(text, isErr) {
+    statusEl.textContent = text;
+    statusEl.hidden = false;
+    statusEl.className = 'notice' + (isErr ? ' err' : '');
+  }
+
+  function skeletons() {
+    gridEl.textContent = '';
+    for (var k = 0; k < 4; k++) gridEl.appendChild(el('div', 'skeleton'));
+  }
+
+  /* ---------- boot ---------- */
+  function getJSON(path) {
+    return fetch(path + '?v=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error(path + ' -> ' + r.status);
+      return r.json();
+    });
+  }
+
+  function boot() {
+    skeletons();
+    Promise.all([
+      getJSON('products.json'),
+      getJSON('categories.json').catch(function () { return []; }),
+      getJSON('config.json').catch(function () { return {}; })
+    ]).then(function (res) {
+      state.products = asArray(res[0]).filter(function (p) { return p && typeof p === 'object'; });
+      state.categories = asCats(res[1]);
+      state.config = (res[2] && typeof res[2] === 'object') ? res[2] : {};
+
+      // أي قسم مستخدم في منتج ومش موجود في categories.json، بنضيفه في الآخر
+      // عشان المنتج مايبقاش مستخبي من الشرايط
+      var seen = {};
+      state.categories.forEach(function (c) { seen[c] = 1; });
+      state.products.forEach(function (p) {
+        var c = String(p.category || '').trim();
+        if (c && !seen[c]) { seen[c] = 1; state.categories.push(c); }
+      });
+
+      if (!waNumber()) {
+        showStatus('رقم واتساب المتجر لسه مش متظبط، فزرار الطلب مش هيشتغل. يتظبط من لوحة التحكم (config.json).', true);
+      }
+
+      renderCats();
+      renderGrid();
+    }).catch(function () {
+      gridEl.textContent = '';
+      secCount.textContent = '';
+      showStatus('مش قادر أقرا المنتجات. الصفحة لازم تتفتح من لينك GitHub Pages (مش من الملف على الجهاز)، وملف products.json لازم يكون جانب index.html.', true);
+    });
+  }
+
+  boot();
+})();
+</script>
 </body>
 </html>

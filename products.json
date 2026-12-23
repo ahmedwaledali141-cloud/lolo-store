@@ -1,44 +1,16 @@
 [
   {
-    "id": 1,
-    "name": "تيشيرت أوفر سايز",
+    "id": "p-demo-1",
+    "name": "فستان سمر صيفي",
+    "price": 750,
+    "category": "لبس حريمي",
+    "image": "demo-1.jpg"
+  },
+  {
+    "id": "p-demo-2",
+    "name": "شنطة كتف جلد",
     "price": 450,
-    "image": "images/tee1.jpg",
-    "category": "لبس"
-  },
-  {
-    "id": 2,
-    "name": "قميص لينن كريمي",
-    "price": 780,
-    "image": "images/shirt1.jpg",
-    "category": "لبس"
-  },
-  {
-    "id": 3,
-    "name": "شنطة كروس بيج",
-    "price": 620,
-    "image": "images/bag1.jpg",
-    "category": "شنط"
-  },
-  {
-    "id": 4,
-    "name": "توت باج جلد هافان",
-    "price": 890,
-    "image": "images/bag2.jpg",
-    "category": "شنط"
-  },
-  {
-    "id": 5,
-    "name": "طقم حلق وسلسلة دهبي",
-    "price": 320,
-    "image": "images/acc1.jpg",
-    "category": "اكسسوارات"
-  },
-  {
-    "id": 6,
-    "name": "طقم روب وبيجامة ستان",
-    "price": 950,
-    "image": "images/lingerie1.jpg",
-    "category": "لانجيري"
+    "category": "شنط",
+    "image": ""
   }
 ]

@@ -1,274 +1,1069 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!doctype html>
+<html lang="ar-EG" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>لوحة التحكم — Lolo Store</title>
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23221e1b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='38' font-weight='700' fill='%23faf8f5'%3EL%3C/text%3E%3C/svg%3E"
-  />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="admin.css" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>لوحة تحكم Lolo Store</title>
+<meta name="theme-color" content="#faf7f3" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1917'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23d8b271' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#faf7f3; --card:#fff; --ink:#1b1917; --ink-soft:#4a443d; --muted:#8b8177;
+    --line:#ece4da; --gold:#b3894f; --wa:#1fa855; --danger:#b4422f; --ok:#1f7a4d;
+    --radius:16px; --shadow:0 8px 22px rgba(28,25,23,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.65;-webkit-font-smoothing:antialiased;
+    padding-bottom:96px;
+  }
+  .wrap{width:100%;max-width:680px;margin-inline:auto;padding-inline:14px}
+  .brand-en{font-family:"Playfair Display",Georgia,serif;letter-spacing:.06em;font-weight:600;font-size:26px;line-height:1.1}
+  .brand-en.sm{font-size:19px}
+
+  /* ---------- lock ---------- */
+  #lock{min-height:100vh;display:grid;place-items:center;padding:24px 14px}
+  .lock-card{
+    width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);
+    border-radius:22px;box-shadow:var(--shadow);padding:26px 20px 22px;text-align:center;
+  }
+  .lock-sub{color:var(--muted);font-size:13px;margin:6px 0 18px;letter-spacing:.04em}
+  .lock-card label{display:block;text-align:right;font-size:12.5px;font-weight:700;color:var(--ink-soft);margin:12px 0 6px}
+
+  /* ---------- header ---------- */
+  .app-header{
+    position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;
+    gap:10px;padding:12px 0 10px;background:rgba(250,247,243,.94);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  }
+  .app-header .t{display:flex;flex-direction:column;gap:1px}
+  .app-sub{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.06em}
+  .header-actions{display:flex;gap:8px;align-items:center}
+
+  /* ---------- cards / forms ---------- */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:16px;margin:14px 0;scroll-margin-top:74px;
+  }
+  #prodForm{scroll-margin-top:74px}
+  .card h2{font-size:15.5px;margin:0 0 4px;font-weight:800}
+  .hint{font-size:12px;color:var(--muted);margin:4px 0 10px;line-height:1.6}
+  label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-soft);margin:12px 0 6px}
+  input,select{
+    width:100%;font-family:inherit;font-size:15px;color:var(--ink);
+    background:#fdfbf8;border:1px solid var(--line);border-radius:12px;
+    padding:11px 12px;outline:none;transition:border-color .15s,box-shadow .15s;
+  }
+  input:focus,select:focus{border-color:#cdb794;box-shadow:0 0 0 3px rgba(179,137,79,.14)}
+  input[type=file]{padding:9px;background:#fff;font-size:13px}
+  .btn{
+    font-family:inherit;font-size:14px;font-weight:700;border-radius:12px;
+    padding:11px 16px;border:1px solid transparent;cursor:pointer;
+    transition:transform .12s,opacity .15s; -webkit-tap-highlight-color:transparent;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn[disabled]{opacity:.55;pointer-events:none}
+  .btn.primary{background:var(--ink);color:#fff}
+  .btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+  .btn.danger{background:#fff;color:var(--danger);border-color:#f0d5cf}
+  .btn.sm{font-size:12.5px;padding:8px 12px;border-radius:10px}
+  .btn.wide{width:100%}
+  .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .row > *{flex:1 1 auto}
+  .row > .btn{flex:0 0 auto}
+  .row > input{flex:1 1 140px;width:auto}
+
+  /* ---------- lists ---------- */
+  .list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .list li{
+    display:flex;align-items:center;gap:10px;padding:9px;border:1px solid var(--line);
+    border-radius:12px;background:#fdfbf8;
+  }
+  .list .txt{flex:1 1 auto;min-width:0}
+  .list .nm{font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .list .mt{font-size:11.5px;color:var(--muted)}
+  .thumb-s{
+    width:46px;height:46px;flex:0 0 46px;border-radius:10px;overflow:hidden;background:#e8e5e0;
+    display:grid;place-items:center;color:#b3aca3;font-size:10px;
+  }
+  .thumb-s img{width:100%;height:100%;object-fit:cover;display:block}
+  .mini-actions{display:flex;gap:6px;flex:0 0 auto}
+  .icon-btn{
+    border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;
+    font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;color:var(--ink-soft);
+  }
+  .icon-btn.del{color:var(--danger);border-color:#f0d5cf}
+
+  /* ---------- preview ---------- */
+  .preview{
+    margin-top:10px;width:112px;height:112px;border-radius:12px;overflow:hidden;
+    background:#e8e5e0;display:grid;place-items:center;color:#b3aca3;font-size:11px;
+    border:1px dashed var(--line);
+  }
+  .preview img{width:100%;height:100%;object-fit:cover;display:block}
+  .preview-wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .file-input{position:fixed;top:-200px;left:-200px;width:1px;height:1px;padding:0;opacity:0;overflow:hidden;pointer-events:none;border:0}
+  .file-btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    border:1px dashed #d8cbb6;background:#fdfbf8;border-radius:12px;
+    padding:14px;font-size:13.5px;font-weight:700;color:var(--ink-soft);
+    cursor:pointer;margin-top:0;transition:background .15s,border-color .15s;
+  }
+  .file-btn:active{background:#f7f1e6;border-color:#c9b795}
+
+  /* ---------- publish bar ---------- */
+  .publish-bar{
+    position:fixed;inset-inline:0;bottom:0;z-index:40;
+    background:rgba(255,255,255,.97);border-top:1px solid var(--line);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  }
+  .pub-inner{max-width:680px;margin-inline:auto}
+  .pub-msg{font-size:12.5px;min-height:18px;margin-bottom:6px;line-height:1.5}
+  .pub-msg.ok{color:var(--ok)}
+  .pub-msg.err{color:var(--danger)}
+  .pub-msg.busy{color:var(--muted)}
+
+  .msg{font-size:12.5px;min-height:18px;margin:10px 0 0;line-height:1.55}
+  .msg.ok{color:var(--ok)} .msg.err{color:var(--danger)} .msg.busy{color:var(--muted)}
+  .badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#f4eee4;color:#8a6a3a}
+  .hidden{display:none!important}
+</style>
 </head>
 <body>
-  <header class="admin-header">
-    <div class="container header-inner">
-      <div class="brand-wrap">
-        <span class="brand-name" lang="en" dir="ltr">Lolo Store</span>
-        <span class="brand-badge">لوحة التحكم</span>
-      </div>
-      <a class="view-store-btn" href="./" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-        </svg>
-        <span>عرض المتجر</span>
-      </a>
-    </div>
-  </header>
 
-  <main class="container admin-main">
-    <!-- Connection card (GitHub Token stored ONLY locally in owner's browser) -->
-    <section class="panel connection-panel" aria-label="ربط النشر التلقائي">
-      <div class="panel-header-row">
-        <div>
-          <h1 class="panel-title">ربط الحفظ التلقائي</h1>
-          <p class="panel-subtitle">المفتاح بيتحفظ في جهازك بس عشان إنت لوحدك اللي تقدر تعدّل المتجر.</p>
-        </div>
-        <span id="connection-status" class="status-pill is-disconnected">غير متصل</span>
-      </div>
+<!-- ================= LOCK ================= -->
+<div id="lock">
+  <div class="lock-card">
+    <div class="brand-en">Lolo Store</div>
+    <div class="lock-sub">لوحة التحكم</div>
 
-      <div id="token-form-wrap">
-        <div class="input-row">
-          <div class="password-wrap">
-            <input
-              type="password"
-              id="gh-token-input"
-              class="field-input"
-              placeholder="الصق GitHub Token هنا (github_pat_...)"
-              autocomplete="off"
-              spellcheck="false"
-              dir="ltr"
-            />
-            <button type="button" id="toggle-token-vis" class="icon-btn" aria-label="إظهار أو إخفاء المفتاح">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                <circle cx="12" cy="12" r="3" />
-              </svg>
-            </button>
-          </div>
-          <button type="button" id="save-token-btn" class="btn btn-primary">حفظ وتجربة الاتصال</button>
-        </div>
-
-        <details class="help-details">
-          <summary>إزاي أجيب المفتاح السري في دقيقة واحدة؟</summary>
-          <ol class="help-steps">
-            <li>
-              افتح صفحة إنشاء المفتاح في GitHub:
-              <a href="https://github.com/settings/tokens/new?description=Lolo%20Store%20Admin&amp;scopes=repo" target="_blank" rel="noopener noreferrer" dir="ltr">Create Classic Token</a>
-              (أو استخدم Fine-grained token).
-            </li>
-            <li>لو بتعمل Classic Token: سيب خيار <strong>repo</strong> متعلّم عليه، أو لو Fine-grained: اختار <strong>lolo-store</strong> وخلي <strong>Contents</strong> على <strong>Read and write</strong>.</li>
-            <li>اختار مدة الصلاحية (مثلاً 90 يوم أو بدون انتهاء لو متاح) واضغط <strong>Generate token</strong>.</li>
-            <li>انسخ الكود اللي هيظهر والصقه فوق، واضغط <strong>«حفظ وتجربة الاتصال»</strong> — هتعمل الخطوة دي مرة واحدة بس على موبايلك!</li>
-          </ol>
-        </details>
-
-        <details class="help-details advanced-details">
-          <summary>إعدادات المستودع (متقدمة)</summary>
-          <div class="grid-2">
-            <label class="field">
-              <span class="field-label">اسم المستودع (owner/repo)</span>
-              <input type="text" id="gh-repo-input" class="field-input" value="ahmedwaledali141-cloud/lolo-store" dir="ltr" />
-            </label>
-            <label class="field">
-              <span class="field-label">الفرع (Branch)</span>
-              <input type="text" id="gh-branch-input" class="field-input" value="main" dir="ltr" />
-            </label>
-          </div>
-        </details>
-      </div>
-
-      <div id="connected-bar" class="connected-bar" hidden>
-        <span id="connected-info" class="connected-info"></span>
-        <div class="connected-actions">
-          <button type="button" id="refresh-data-btn" class="btn btn-secondary btn-sm">تحديث البيانات</button>
-          <button type="button" id="logout-token-btn" class="btn btn-ghost-danger btn-sm">مسح المفتاح</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Admin Tabs -->
-    <div class="admin-tabs" role="tablist" aria-label="أقسام لوحة التحكم">
-      <button type="button" role="tab" class="admin-tab is-active" data-tab="products" aria-selected="true">المنتجات</button>
-      <button type="button" role="tab" class="admin-tab" data-tab="categories" aria-selected="false">الأقسام</button>
-      <button type="button" role="tab" class="admin-tab" data-tab="settings" aria-selected="false">الإعدادات</button>
+    <div id="lockSetup" class="hidden">
+      <label for="pinNew">اختار رقم سري (4 أرقام أو أكتر)</label>
+      <input id="pinNew" type="password" inputmode="numeric" autocomplete="new-password" maxlength="12" placeholder="••••" />
+      <label for="pinNew2">أكد الرقم السري</label>
+      <input id="pinNew2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="12" placeholder="••••" />
+      <button id="pinSave" class="btn primary wide" style="margin-top:14px">حفظ الرقم السري</button>
+      <p class="hint" style="text-align:center;margin-top:10px">الرقم بيتحفظ على الموبايل ده بس، ومش موجود في الكود.</p>
     </div>
 
-    <!-- Tab 1: Products -->
-    <section id="tab-products" class="tab-panel" role="tabpanel">
-      <div class="panel form-panel" id="product-form-panel">
-        <div class="panel-header-row">
-          <h2 id="form-heading" class="panel-title">إضافة منتج جديد</h2>
-          <button type="button" id="cancel-edit-btn" class="btn btn-secondary btn-sm" hidden>إلغاء التعديل</button>
-        </div>
+    <div id="lockEnter" class="hidden">
+      <label for="pinIn">ادخل الرقم السري</label>
+      <input id="pinIn" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" placeholder="••••" />
+      <button id="pinGo" class="btn primary wide" style="margin-top:14px">دخول</button>
+    </div>
 
-        <form id="product-form" class="product-form" novalidate>
-          <!-- Image Picker with auto square resize & crop -->
-          <div class="image-picker-wrap">
-            <div class="image-preview-box" id="image-preview-box">
-              <div id="image-preview-placeholder" class="preview-placeholder">
-                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="3" width="18" height="18" rx="2" />
-                  <circle cx="8.5" cy="8.5" r="1.5" />
-                  <polyline points="21 15 16 10 5 21" />
-                </svg>
-                <span>صورة المنتج</span>
-              </div>
-              <img id="image-preview-img" alt="معاينة الصورة" hidden />
-            </div>
+    <p id="lockMsg" class="msg"></p>
+  </div>
+</div>
 
-            <div class="image-picker-controls">
-              <label for="product-image-input" class="btn btn-secondary upload-label">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="17 8 12 3 7 8" />
-                  <line x1="12" y1="3" x2="12" y2="15" />
-                </svg>
-                <span>اختار صورة من الموبايل / الجهاز</span>
-              </label>
-              <input type="file" id="product-image-input" accept="image/*" hidden />
-              <p class="field-hint">أي صورة هتتقص مربعة وتتصغر أوتوماتيك عشان تطلع شيك وسريعة في المتجر.</p>
-              <button type="button" id="clear-image-btn" class="btn btn-ghost-danger btn-sm" hidden>إزالة الصورة</button>
-            </div>
-          </div>
-
-          <div class="grid-form">
-            <label class="field field-full">
-              <span class="field-label">اسم المنتج</span>
-              <input
-                type="text"
-                id="product-name-input"
-                class="field-input"
-                placeholder="مثال: فستان كتان صيفي"
-                required
-              />
-            </label>
-
-            <label class="field">
-              <span class="field-label">السعر (بالجنيه)</span>
-              <input
-                type="number"
-                id="product-price-input"
-                class="field-input"
-                placeholder="مثال: 650"
-                min="0"
-                step="1"
-                inputmode="numeric"
-                required
-              />
-            </label>
-
-            <label class="field">
-              <span class="field-label">القسم</span>
-              <select id="product-category-select" class="field-input"></select>
-            </label>
-          </div>
-
-          <div class="form-actions">
-            <button type="submit" id="submit-product-btn" class="btn btn-success btn-lg">
-              حفظ ونشر على المتجر
-            </button>
-          </div>
-        </form>
+<!-- ================= APP ================= -->
+<div id="app" class="hidden">
+  <div class="wrap">
+    <header class="app-header">
+      <div class="t">
+        <span class="brand-en sm">Lolo Store</span>
+        <span class="app-sub">لوحة التحكم</span>
       </div>
-
-      <!-- Existing Products List -->
-      <div class="panel">
-        <div class="panel-header-row list-header">
-          <h2 class="panel-title">المنتجات الموجودة <span id="admin-products-count" class="count-chip">0</span></h2>
-          <input
-            type="search"
-            id="search-products-input"
-            class="field-input search-input"
-            placeholder="دور على منتج..."
-          />
-        </div>
-
-        <div id="admin-products-list" class="admin-products-list"></div>
-        <p id="products-empty-msg" class="empty-msg" hidden>لسه مفيش منتجات مطابقة.</p>
-
-        <div class="backup-row">
-          <button type="button" id="download-json-btn" class="btn btn-secondary btn-sm">تحميل نسخة احتياطية (products.json)</button>
-        </div>
+      <div class="header-actions">
+        <a class="btn ghost sm" href="index.html" target="_blank" rel="noopener" style="text-decoration:none">المتجر</a>
+        <button id="lockBtn" class="btn ghost sm" type="button">قفل</button>
       </div>
+    </header>
+
+    <!-- GitHub settings -->
+    <section class="card">
+      <h2>إعدادات GitHub</h2>
+      <p class="hint">التوكن بيتحفظ على الموبايل ده بس (في localStorage) وبيتبعت لـ GitHub وحده.</p>
+      <label for="ghToken">GitHub Token</label>
+      <input id="ghToken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..." />
+      <label for="ghOwner">اسم المستخدم أو المنظمة (owner)</label>
+      <input id="ghOwner" type="text" autocomplete="off" spellcheck="false" placeholder="ahmed-waled" />
+      <label for="ghRepo">اسم المستودع (repo)</label>
+      <input id="ghRepo" type="text" autocomplete="off" spellcheck="false" placeholder="lolo-store" />
+      <label for="ghBranch">الفرع (branch)</label>
+      <input id="ghBranch" type="text" autocomplete="off" spellcheck="false" placeholder="main" value="main" />
+      <div class="row">
+        <button id="ghSave" class="btn primary" type="button">حفظ الإعدادات</button>
+        <button id="ghTest" class="btn ghost" type="button">اختبار الاتصال</button>
+      </div>
+      <p id="ghMsg" class="msg"></p>
     </section>
 
-    <!-- Tab 2: Categories -->
-    <section id="tab-categories" class="tab-panel" role="tabpanel" hidden>
-      <div class="panel">
-        <h2 class="panel-title">إدارة الأقسام</h2>
-        <p class="panel-subtitle">الأقسام دي بتظهر كـ تابات فوق الصفحة الرئيسية.</p>
-
-        <form id="add-category-form" class="add-cat-row" novalidate>
-          <input
-            type="text"
-            id="new-category-input"
-            class="field-input"
-            placeholder="اسم القسم الجديد (مثال: شوزات)"
-            required
-          />
-          <button type="submit" id="add-category-btn" class="btn btn-success">إضافة القسم</button>
-        </form>
-
-        <ul id="admin-categories-list" class="categories-list"></ul>
-      </div>
+    <!-- WhatsApp -->
+    <section class="card">
+      <h2>رقم واتساب المتجر</h2>
+      <label for="waNum">الرقم بكود الدولة</label>
+      <input id="waNum" type="tel" inputmode="tel" autocomplete="off" placeholder="201012345678" />
+      <p class="hint">أرقام إنجليزي بس، بكود الدولة، بدون + وبدون مسافات. الرقم مش بيظهر كلام على صفحة المتجر، بيستخدم جوه لينكات wa.me بس.</p>
     </section>
 
-    <!-- Tab 3: Settings -->
-    <section id="tab-settings" class="tab-panel" role="tabpanel" hidden>
-      <div class="panel">
-        <h2 class="panel-title">إعدادات الواتساب</h2>
-        <p class="panel-subtitle">الرقم ده <strong>مش بيظهر على الصفحة</strong> للزوار — بيُستخدم بس لما العميل يضغط «اطلب على واتساب».</p>
-
-        <form id="whatsapp-form" class="settings-form" novalidate>
-          <label class="field">
-            <span class="field-label">رقم الواتساب (بكود الدولة)</span>
-            <input
-              type="tel"
-              id="whatsapp-number-input"
-              class="field-input"
-              placeholder="مثال: +201044976724"
-              dir="ltr"
-            />
-            <span class="field-hint">اكتب الرقم بكود الدولة زي <code>+2010...</code>. لو سيبته فاضي زرار الطلب هيتعطّل.</span>
-          </label>
-          <button type="submit" id="save-whatsapp-btn" class="btn btn-success">حفظ رقم الواتساب ونشره</button>
-        </form>
+    <!-- Categories -->
+    <section class="card">
+      <h2>الأقسام</h2>
+      <p class="hint">ترتيب الأقسام هنا هو ترتيبها في شرايط المتجر.</p>
+      <ul id="catList" class="list"></ul>
+      <div class="row">
+        <input id="catNew" type="text" placeholder="اسم القسم الجديد" />
+        <button id="catAdd" class="btn primary" type="button">إضافة</button>
       </div>
-
-      <div class="panel">
-        <h2 class="panel-title">نصيحة لتصوير المنتجات</h2>
-        <ul class="tips-list">
-          <li>صوّر المنتج جنب شباك في نور طبيعي من غير فلاش.</li>
-          <li>خلّي الخلفية سادة وفاتحة (حيطة بيضاء، قماشة بيج، أو رخامة).</li>
-          <li>سيب مسافة بسيطة حوالين المنتج عشان لما الصورة تتقص مربعة يظهر كله بوضوح.</li>
-        </ul>
-      </div>
+      <p id="catMsg" class="msg"></p>
     </section>
-  </main>
 
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <!-- Products -->
+    <section class="card">
+      <h2>المنتجات</h2>
+      <ul id="prodList" class="list"></ul>
+      <button id="prodNewBtn" class="btn ghost wide" type="button" style="margin-top:12px">+ إضافة منتج</button>
 
-  <script src="admin.js" defer></script>
+      <form id="prodForm" class="hidden" style="margin-top:14px;border-top:1px solid var(--line);padding-top:6px">
+        <h2 id="prodFormTitle" style="margin-top:12px">منتج جديد</h2>
+        <label for="pName">اسم المنتج</label>
+        <input id="pName" type="text" required maxlength="80" />
+        <label for="pPrice">السعر بالجنيه</label>
+        <input id="pPrice" type="number" inputmode="decimal" min="0" step="1" required />
+        <label for="pCat">القسم</label>
+        <select id="pCat"></select>
+        <label for="pImg">صورة المنتج (من معرض الموبايل)</label>
+        <input id="pImg" type="file" accept="image/*" class="file-input" />
+        <label for="pImg" class="file-btn" id="pImgBtn">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><circle cx="8.5" cy="9.5" r="1.6"></circle><path d="M21 16l-4.6-4.4L7 20"></path></svg>
+          <span id="pImgBtnText">اختار صورة من المعرض</span>
+        </label>
+        <div class="preview-wrap">
+          <div id="pImgPreview" class="preview">مفيش صورة</div>
+          <button type="button" id="pImgClear" class="btn ghost sm hidden">شيل الصورة</button>
+        </div>
+        <p class="hint">الصورة بتتقص مربع من النص، بتتصغر لعرض 800px كحد أقصى، وبتتحول JPEG بجودة 0.8 قبل الرفع.</p>
+        <div class="row">
+          <button type="submit" class="btn primary">حفظ المنتج</button>
+          <button type="button" id="prodCancel" class="btn ghost">إلغاء</button>
+        </div>
+        <p id="prodMsg" class="msg"></p>
+      </form>
+    </section>
+
+    <!-- Publish helpers -->
+    <section class="card">
+      <h2>النشر</h2>
+      <p class="hint">زرار «حفظ ونشر» تحت بيرفع <b>products.json</b> و<b>categories.json</b> و<b>config.json</b> على المستودع. الصور بتترفع لوحدها أول ما تختارها.</p>
+      <button id="pullBtn" class="btn ghost wide" type="button">تحميل اللي في المستودع</button>
+      <p id="pullMsg" class="msg"></p>
+      <p class="hint" style="margin-top:14px">لو نسيت الرقم السري: امسح بيانات الموقع من إعدادات المتصفح (Clear site data) وهيتطلب منك رقم جديد. التعديلات اللي مش منشورة هتضيع، فاللي في المستودع هو الأصل.</p>
+    </section>
+
+    <div style="height:8px"></div>
+  </div>
+
+  <div class="publish-bar">
+    <div class="pub-inner">
+      <div id="pubMsg" class="pub-msg"></div>
+      <button id="publishBtn" class="btn primary wide" type="button">حفظ ونشر</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     ثوابت وتخزين
+     ============================================================ */
+  var API = 'https://api.github.com';
+  var LS_PIN = 'lolo.pin';
+  var LS_GH = 'lolo.gh';
+  var LS_DRAFT = 'lolo.draft';
+
+  var DEFAULT_WHATSAPP = '';           // مفيش رقم في الكود
+  var draft = { products: [], categories: [], whatsapp: '', dirty: false };
+
+  var editingId = null;     // المنتج اللي بنعدله
+  var pendingImage = '';    // مسار الصورة المرفوعة للمنتج اللي بنعدله
+  var pendingPreviewUrl = '';
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ============================================================
+     أدوات عامة
+     ============================================================ */
+  function setMsg(node, text, kind) {
+    if (!node) return;
+    node.textContent = text || '';
+    node.className = 'msg' + (kind ? ' ' + kind : '');
+  }
+  function setPub(text, kind) {
+    var n = $('pubMsg');
+    n.textContent = text || '';
+    n.className = 'pub-msg' + (kind ? ' ' + kind : '');
+  }
+  function digits(s) {
+    var d = String(s || '').replace(/[^0-9]/g, '');
+    if (d.indexOf('00') === 0) d = d.slice(2);
+    return d;
+  }
+  function money(v) {
+    var n = Number(v);
+    if (!isFinite(n)) return String(v || '');
+    return n.toLocaleString('en-US', { maximumFractionDigits: 0 });
+  }
+  function uid() {
+    return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+  function esc(s) { return String(s == null ? '' : s); }
+
+  /* ---------- base64 / utf8 ---------- */
+  function utf8ToB64(str) {
+    var bytes = new TextEncoder().encode(str);
+    var bin = '';
+    var chunk = 0x8000;
+    for (var i = 0; i < bytes.length; i += chunk) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(bin);
+  }
+  function b64ToUtf8(b64) {
+    var clean = String(b64 || '').replace(/\s+/g, '');
+    var bin = atob(clean);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+  function blobToB64(blob) {
+    return new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onload = function () {
+        var s = String(fr.result);
+        resolve(s.slice(s.indexOf(',') + 1));
+      };
+      fr.onerror = function () { reject(new Error('قراءة الصورة فشلت.')); };
+      fr.readAsDataURL(blob);
+    });
+  }
+
+  /* ---------- تخزين ---------- */
+  function loadGH() {
+    try { return JSON.parse(localStorage.getItem(LS_GH) || '{}') || {}; }
+    catch (e) { return {}; }
+  }
+  function saveGH(g) { localStorage.setItem(LS_GH, JSON.stringify(g)); }
+  function ghReady() {
+    var g = loadGH();
+    return !!(g.token && g.owner && g.repo && g.branch);
+  }
+  function saveDraft() {
+    try {
+      localStorage.setItem(LS_DRAFT, JSON.stringify(draft));
+    } catch (e) {
+      setPub('مش قادر أحفظ التعديلات على الموبايل (مساحة التخزين مليانة). جرّب تنشر أو تمسح صور.', 'err');
+    }
+  }
+  function loadDraft() {
+    try {
+      var d = JSON.parse(localStorage.getItem(LS_DRAFT) || 'null');
+      if (!d) return false;
+      draft.products = Array.isArray(d.products) ? d.products : [];
+      draft.categories = Array.isArray(d.categories) ? d.categories : [];
+      draft.whatsapp = typeof d.whatsapp === 'string' ? d.whatsapp : '';
+      draft.dirty = !!d.dirty;
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* ============================================================
+     الرقم السري (PIN)
+     ============================================================ */
+  function sha256(text) {
+    if (window.crypto && crypto.subtle && crypto.subtle.digest) {
+      return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (buf) {
+        var arr = new Uint8Array(buf);
+        var hex = '';
+        for (var i = 0; i < arr.length; i++) hex += ('0' + arr[i].toString(16)).slice(-2);
+        return 'sha:' + hex;
+      }).catch(function () { return 'plain:' + text; });
+    }
+    return Promise.resolve('plain:' + text);
+  }
+
+  function showLock() {
+    $('app').classList.add('hidden');
+    $('lock').classList.remove('hidden');
+    var hasPin = !!localStorage.getItem(LS_PIN);
+    $('lockSetup').classList.toggle('hidden', hasPin);
+    $('lockEnter').classList.toggle('hidden', !hasPin);
+    setMsg($('lockMsg'), '', '');
+    if (!hasPin) { try { $('pinNew').focus(); } catch (e) {} }
+    else { try { $('pinIn').focus(); } catch (e) {} }
+  }
+
+  $('pinSave').addEventListener('click', function () {
+    var a = $('pinNew').value.trim();
+    var b = $('pinNew2').value.trim();
+    if (!/^[0-9]{4,12}$/.test(a)) { setMsg($('lockMsg'), 'الرقم السري لازم يكون من 4 لـ 12 رقم.', 'err'); return; }
+    if (a !== b) { setMsg($('lockMsg'), 'الرقمين مش زي بعض.', 'err'); return; }
+    sha256(a).then(function (h) {
+      localStorage.setItem(LS_PIN, h);
+      $('pinNew').value = ''; $('pinNew2').value = '';
+      setMsg($('lockMsg'), '', '');
+      unlock();
+    });
+  });
+
+  $('pinGo').addEventListener('click', function () { tryPin(); });
+  $('pinIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); tryPin(); } });
+
+  function tryPin() {
+    var v = $('pinIn').value.trim();
+    if (!v) { setMsg($('lockMsg'), 'اكتب الرقم السري.', 'err'); return; }
+    var stored = localStorage.getItem(LS_PIN) || '';
+    sha256(v).then(function (h) {
+      if (h === stored) {
+        $('pinIn').value = '';
+        setMsg($('lockMsg'), '', '');
+        unlock();
+      } else {
+        setMsg($('lockMsg'), 'الرقم السري غلط.', 'err');
+        $('pinIn').value = '';
+      }
+    });
+  }
+
+  function unlock() {
+    $('lock').classList.add('hidden');
+    $('app').classList.remove('hidden');
+    var g = loadGH();
+    $('ghToken').value = g.token || '';
+    $('ghOwner').value = g.owner || '';
+    $('ghRepo').value = g.repo || '';
+    $('ghBranch').value = g.branch || 'main';
+
+    var hadDraft = loadDraft();
+    $('waNum').value = draft.whatsapp || '';
+    renderCats();
+    renderProducts();
+    updatePubState();
+
+    if (!hadDraft && ghReady()) {
+      pull(true);   // أول مرة: نجيب اللي في المستودع
+    } else if (!hadDraft) {
+      setPub('مفيش بيانات محلية. ظبط إعدادات GitHub واضغط «تحميل اللي في المستودع».', 'busy');
+    }
+  }
+
+  $('lockBtn').addEventListener('click', function () { showLock(); });
+
+  /* ============================================================
+     GitHub API
+     ============================================================ */
+  function encPath(p) {
+    return String(p).split('/').map(encodeURIComponent).join('/');
+  }
+  function repoURL(p) {
+    var g = loadGH();
+    return API + '/repos/' + encodeURIComponent(g.owner) + '/' + encodeURIComponent(g.repo) + '/contents/' + encPath(p);
+  }
+  function ghHeaders() {
+    var g = loadGH();
+    return {
+      'Authorization': 'Bearer ' + (g.token || ''),
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+  }
+  function errText(status, rawBody, action) {
+    var detail = '';
+    try { var j = JSON.parse(rawBody); if (j && j.message) detail = j.message; } catch (e) {}
+    var base;
+    if (status === 401) {
+      base = 'التوكن غلط أو منتهي (401). اعمل توكن جديد من GitHub وحطه هنا تاني.';
+    } else if (status === 403) {
+      base = 'GitHub رفض العملية (403). اتأكد إن التوكن عنده صلاحية Contents: Read and write على المستودع ده، وإنك مش واصل حد الاستخدام.';
+    } else if (status === 404) {
+      base = 'مش لاقي المستودع أو الملف (404). راجع owner و repo، واتأكد إن التوكن متحدد له المستودع ده تحديدًا.';
+    } else if (status === 409) {
+      base = 'حصل تعارض (409): الملف اتغير من مكان تاني في نفس اللحظة. اضغط «تحميل اللي في المستودع» وبعدين انشر تاني.';
+    } else if (status === 422) {
+      base = 'GitHub رفض البيانات (422).';
+    } else if (status === 0) {
+      base = 'مفيش اتصال بالنت.';
+    } else {
+      base = 'خطأ من GitHub (' + status + ').';
+    }
+    if (detail) base += ' — ' + detail;
+    if (action) base = action + ': ' + base;
+    return base;
+  }
+
+  function ghRequest(path, opts) {
+    opts = opts || {};
+    var method = opts.method || 'GET';
+    var url = repoURL(path);
+    if (method === 'GET') url += '?ref=' + encodeURIComponent(loadGH().branch || 'main');
+    var init = {
+      method: method,
+      headers: Object.assign({}, ghHeaders(), opts.headers || {}),
+      cache: 'no-store'
+    };
+    if (opts.body !== undefined) init.body = opts.body;
+    return fetch(url, init).catch(function () {
+      var e = new Error(errText(0, ''));
+      e.network = true;
+      throw e;
+    });
+  }
+
+  /* قراءة ملف: بيرجع {sha, text} أو null لو مش موجود */
+  function ghGetFile(path) {
+    return ghRequest(path).then(function (res) {
+      if (res.status === 404) return null;
+      if (!res.ok) {
+        return res.text().then(function (t) { throw new Error(errText(res.status, t, 'قراءة ' + path)); });
+      }
+      return res.json().then(function (j) {
+        if (!j || typeof j.content !== 'string' || j.encoding === 'none') {
+          throw new Error('الملف ' + path + ' كبير أوي على القراءة من المتصفح.');
+        }
+        return { sha: j.sha, text: b64ToUtf8(j.content) };
+      });
+    });
+  }
+
+  /* كتابة ملف: GET sha ثم PUT (ومحاولة تانية لو 409) */
+  function ghPutFile(path, contentB64, message, isRetry) {
+    return ghGetFile(path).then(function (existing) {
+      var body = {
+        message: message,
+        content: contentB64,
+        branch: loadGH().branch || 'main'
+      };
+      if (existing && existing.sha) body.sha = existing.sha;
+      return ghRequest(path, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+    }).then(function (res) {
+      if (res.status === 409 && !isRetry) {
+        return ghPutFile(path, contentB64, message, true);   // تعارض: نقرا الـsha من جديد ونحاول مرة كمان
+      }
+      if (!res.ok) {
+        return res.text().then(function (t) { throw new Error(errText(res.status, t, 'كتابة ' + path)); });
+      }
+      return res.json();
+    });
+  }
+
+  function ghPutJSON(path, obj, message) {
+    var text = JSON.stringify(obj, null, 2) + '\n';
+    return ghPutFile(path, utf8ToB64(text), message);
+  }
+
+  /* ---------- اختبار الاتصال ---------- */
+  $('ghSave').addEventListener('click', function () {
+    var g = {
+      token: $('ghToken').value.trim(),
+      owner: $('ghOwner').value.trim(),
+      repo: $('ghRepo').value.trim(),
+      branch: ($('ghBranch').value.trim() || 'main')
+    };
+    if (!g.token || !g.owner || !g.repo) { setMsg($('ghMsg'), 'لازم Token و owner و repo.', 'err'); return; }
+    saveGH(g);
+    setMsg($('ghMsg'), 'الإعدادات اتحفظت على الموبايل.', 'ok');
+    updatePubState();
+  });
+
+  $('ghTest').addEventListener('click', function () {
+    if (!ghReady()) { setMsg($('ghMsg'), 'حفظ الإعدادات الأول.', 'err'); return; }
+    setMsg($('ghMsg'), 'بختبر الاتصال...', 'busy');
+    ghRequest('products.json').then(function (res) {
+      if (res.status === 401 || res.status === 403 || res.status === 404) {
+        return res.text().then(function (t) { throw new Error(errText(res.status, t, '')); });
+      }
+      if (res.status === 200) {
+        setMsg($('ghMsg'), 'تمام، الاتصال شغال والمستودع متاح ✅', 'ok');
+      } else {
+        setMsg($('ghMsg'), 'الاتصال شغال، بس ملف products.json لسه مش موجود (هيتعمل أول نشر).', 'ok');
+      }
+    }).catch(function (e) {
+      setMsg($('ghMsg'), e.message || 'فشل الاتصال.', 'err');
+    });
+  });
+
+  /* ============================================================
+     الأقسام
+     ============================================================ */
+  function renderCats() {
+    var ul = $('catList');
+    ul.textContent = '';
+    if (!draft.categories.length) {
+      var li = document.createElement('li');
+      li.textContent = 'مفيش أقسام لسه.';
+      li.style.color = '#8b8177';
+      li.style.fontSize = '13px';
+      ul.appendChild(li);
+    }
+    draft.categories.forEach(function (c, idx) {
+      var li = document.createElement('li');
+
+      var txt = document.createElement('div');
+      txt.className = 'txt';
+      var nm = document.createElement('div');
+      nm.className = 'nm';
+      nm.textContent = c;
+      var mt = document.createElement('div');
+      mt.className = 'mt';
+      var count = draft.products.filter(function (p) { return String(p.category || '') === c; }).length;
+      mt.textContent = count ? count + ' منتج' : 'مفيش منتجات';
+      txt.appendChild(nm); txt.appendChild(mt);
+
+      var acts = document.createElement('div');
+      acts.className = 'mini-actions';
+
+      var up = document.createElement('button');
+      up.type = 'button'; up.className = 'icon-btn'; up.textContent = '▲';
+      up.title = 'فوق';
+      up.disabled = idx === 0;
+      up.addEventListener('click', function () {
+        var t = draft.categories[idx - 1];
+        draft.categories[idx - 1] = draft.categories[idx];
+        draft.categories[idx] = t;
+        markDirty(); renderCats(); renderCatSelect();
+      });
+
+      var del = document.createElement('button');
+      del.type = 'button'; del.className = 'icon-btn del'; del.textContent = 'حذف';
+      del.addEventListener('click', function () { removeCat(c); });
+
+      acts.appendChild(up); acts.appendChild(del);
+      li.appendChild(txt); li.appendChild(acts);
+      ul.appendChild(li);
+    });
+    renderCatSelect();
+  }
+
+  function addCat() {
+    var v = $('catNew').value.trim();
+    if (!v) { setMsg($('catMsg'), 'اكتب اسم القسم.', 'err'); return; }
+    if (draft.categories.some(function (c) { return c === v; })) {
+      setMsg($('catMsg'), 'القسم ده موجود بالفعل.', 'err'); return;
+    }
+    draft.categories.push(v);
+    $('catNew').value = '';
+    setMsg($('catMsg'), 'اتضاف.', 'ok');
+    markDirty(); renderCats(); renderProducts();
+  }
+
+  function removeCat(c) {
+    var used = draft.products.filter(function (p) { return String(p.category || '') === c; });
+    if (used.length) {
+      setMsg($('catMsg'), 'مش هينفع تحذف «' + c + '» وفيه ' + used.length + ' منتج جواه. غيّر قسم المنتجات دي الأول.', 'err');
+      return;
+    }
+    if (!confirm('تحذف قسم «' + c + '»؟')) return;
+    draft.categories = draft.categories.filter(function (x) { return x !== c; });
+    setMsg($('catMsg'), 'اتحذف.', 'ok');
+    markDirty(); renderCats(); renderProducts();
+  }
+
+  $('catAdd').addEventListener('click', addCat);
+  $('catNew').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); addCat(); }
+  });
+
+  function renderCatSelect() {
+    var sel = $('pCat');
+    var current = sel.value;
+    sel.textContent = '';
+    if (!draft.categories.length) {
+      var o0 = document.createElement('option');
+      o0.value = ''; o0.textContent = 'ضيف قسم الأول';
+      sel.appendChild(o0);
+      return;
+    }
+    draft.categories.forEach(function (c) {
+      var o = document.createElement('option');
+      o.value = c; o.textContent = c;
+      sel.appendChild(o);
+    });
+    if (current && draft.categories.indexOf(current) >= 0) sel.value = current;
+  }
+
+  /* ============================================================
+     المنتجات
+     ============================================================ */
+  function renderProducts() {
+    var ul = $('prodList');
+    ul.textContent = '';
+    if (!draft.products.length) {
+      var li = document.createElement('li');
+      li.textContent = 'مفيش منتجات لسه. اضغط «+ إضافة منتج».';
+      li.style.color = '#8b8177';
+      li.style.fontSize = '13px';
+      ul.appendChild(li);
+      return;
+    }
+    draft.products.forEach(function (p) {
+      var li = document.createElement('li');
+
+      var th = document.createElement('div');
+      th.className = 'thumb-s';
+      if (p.image) {
+        var img = document.createElement('img');
+        img.src = p.image;
+        img.alt = esc(p.name);
+        img.addEventListener('error', function () { img.remove(); th.textContent = '؟'; });
+        th.appendChild(img);
+      } else {
+        th.textContent = 'بدون';
+      }
+
+      var txt = document.createElement('div');
+      txt.className = 'txt';
+      var nm = document.createElement('div');
+      nm.className = 'nm';
+      nm.textContent = esc(p.name || 'منتج');
+      var mt = document.createElement('div');
+      mt.className = 'mt';
+      mt.textContent = money(p.price) + ' جنيه · ' + (p.category || 'بدون قسم');
+      txt.appendChild(nm); txt.appendChild(mt);
+
+      var acts = document.createElement('div');
+      acts.className = 'mini-actions';
+      var ed = document.createElement('button');
+      ed.type = 'button'; ed.className = 'icon-btn'; ed.textContent = 'تعديل';
+      ed.addEventListener('click', function () { openForm(p.id); });
+      var dl = document.createElement('button');
+      dl.type = 'button'; dl.className = 'icon-btn del'; dl.textContent = 'حذف';
+      dl.addEventListener('click', function () {
+        if (!confirm('تحذف «' + (p.name || 'المنتج') + '»؟')) return;
+        draft.products = draft.products.filter(function (x) { return x.id !== p.id; });
+        if (editingId === p.id) closeForm();
+        markDirty(); renderProducts(); renderCats();
+      });
+      acts.appendChild(ed); acts.appendChild(dl);
+
+      li.appendChild(th); li.appendChild(txt); li.appendChild(acts);
+      ul.appendChild(li);
+    });
+  }
+
+  function openForm(id) {
+    editingId = id || null;
+    pendingImage = '';
+    setMsg($('prodMsg'), '', '');
+    var form = $('prodForm');
+    form.classList.remove('hidden');
+    $('prodNewBtn').classList.add('hidden');
+    $('prodFormTitle').textContent = id ? 'تعديل منتج' : 'منتج جديد';
+    $('pImg').value = '';
+    setPreview('');
+
+    var p = id ? draft.products.filter(function (x) { return x.id === id; })[0] : null;
+    if (p) {
+      $('pName').value = p.name || '';
+      $('pPrice').value = (p.price === 0 || p.price) ? p.price : '';
+      renderCatSelect();
+      if (p.category && draft.categories.indexOf(p.category) < 0) {
+        // قسم قديم مش موجود في القائمة: نضيفه عشان مايضيعش
+        draft.categories.push(p.category);
+        renderCats();
+      }
+      if (p.category) $('pCat').value = p.category;
+      pendingImage = p.image || '';
+      setPreview(p.image || '');
+    } else {
+      $('pName').value = '';
+      $('pPrice').value = '';
+      renderCatSelect();
+    }
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    try { $('pName').focus(); } catch (e) {}
+  }
+
+  function closeForm() {
+    editingId = null;
+    pendingImage = '';
+    if (pendingPreviewUrl) { URL.revokeObjectURL(pendingPreviewUrl); pendingPreviewUrl = ''; }
+    $('prodForm').classList.add('hidden');
+    $('prodNewBtn').classList.remove('hidden');
+    $('pImg').value = '';
+    setMsg($('prodMsg'), '', '');
+  }
+
+  function setPreview(src) {
+    var box = $('pImgPreview');
+    var clr = $('pImgClear');
+    box.textContent = '';
+    if (!src) {
+      box.textContent = 'مفيش صورة';
+      if (clr) clr.classList.add('hidden');
+      return;
+    }
+    var img = document.createElement('img');
+    img.src = src;
+    img.alt = 'معاينة الصورة';
+    box.appendChild(img);
+    if (clr) clr.classList.remove('hidden');
+  }
+
+  $('pImgClear').addEventListener('click', function () {
+    pendingImage = '';
+    if (pendingPreviewUrl) { URL.revokeObjectURL(pendingPreviewUrl); pendingPreviewUrl = ''; }
+    $('pImg').value = '';
+    setPreview('');
+    setMsg($('prodMsg'), 'الصورة اتشالت من المنتج. (الملف نفسه بيفضل في مجلد images بالمستودع)', 'busy');
+  });
+
+  $('prodNewBtn').addEventListener('click', function () { openForm(null); });
+  $('prodCancel').addEventListener('click', function () { closeForm(); });
+
+  /* ---------- ضغط الصورة ---------- */
+  function loadViaImg(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('مش قادر أفتح الصورة دي.')); };
+      img.src = url;
+    });
+  }
+
+  function compressImage(file) {
+    var getBitmap = function () {
+      if (window.createImageBitmap) {
+        return createImageBitmap(file, { imageOrientation: 'from-image' }).catch(function () {
+          return loadViaImg(file);
+        });
+      }
+      return loadViaImg(file);
+    };
+    return getBitmap().then(function (src) {
+      var w = src.width || src.naturalWidth;
+      var h = src.height || src.naturalHeight;
+      if (!w || !h) throw new Error('الصورة مش مقروءة.');
+      var side = Math.min(w, h);          // مربع من نص الصورة
+      var out = Math.min(800, side);      // 800px كحد أقصى، من غير تكبير
+      var canvas = document.createElement('canvas');
+      canvas.width = out; canvas.height = out;
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, out, out);
+      if ('imageSmoothingQuality' in ctx) ctx.imageSmoothingQuality = 'high';
+      var sx = Math.round((w - side) / 2);
+      var sy = Math.round((h - side) / 2);
+      ctx.drawImage(src, sx, sy, side, side, 0, 0, out, out);
+      if (src.close) { try { src.close(); } catch (e) {} }
+      return new Promise(function (resolve, reject) {
+        canvas.toBlob(function (blob) {
+          if (blob) resolve(blob);
+          else reject(new Error('ضغط الصورة فشل، جرّب صورة تانية.'));
+        }, 'image/jpeg', 0.8);
+      });
+    });
+  }
+
+  $('pImg').addEventListener('change', function () {
+    var file = this.files && this.files[0];
+    if (!file) return;
+    if (!ghReady()) {
+      setMsg($('prodMsg'), 'ظبط إعدادات GitHub الأول (Token + owner + repo) عشان الصور تترفع.', 'err');
+      this.value = '';
+      return;
+    }
+    setMsg($('prodMsg'), 'بنجهز الصورة...', 'busy');
+    compressImage(file).then(function (blob) {
+      if (pendingPreviewUrl) URL.revokeObjectURL(pendingPreviewUrl);
+      pendingPreviewUrl = URL.createObjectURL(blob);
+      setPreview(pendingPreviewUrl);
+      setMsg($('prodMsg'), 'بنرفع الصورة على GitHub...', 'busy');
+      var path = 'images/p-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7) + '.jpg';
+      return blobToB64(blob).then(function (b64) {
+        return ghPutFile(path, b64, 'إضافة صورة منتج').then(function () {
+          pendingImage = path;
+          setMsg($('prodMsg'), 'الصورة اترفعت ✅', 'ok');
+        });
+      });
+    }).catch(function (e) {
+      setMsg($('prodMsg'), e.message || 'رفع الصورة فشل.', 'err');
+    });
+  });
+
+  /* ---------- حفظ منتج ---------- */
+  $('prodForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var name = $('pName').value.trim();
+    var priceRaw = $('pPrice').value;
+    var price = Number(priceRaw);
+    var cat = $('pCat').value;
+
+    if (!name) { setMsg($('prodMsg'), 'اكتب اسم المنتج.', 'err'); return; }
+    if (priceRaw === '' || !isFinite(price) || price < 0) { setMsg($('prodMsg'), 'اكتب سعر صحيح.', 'err'); return; }
+    if (!cat) { setMsg($('prodMsg'), 'اختار قسم (ضيف قسم من فوق لو القائمة فاضية).', 'err'); return; }
+
+    if (editingId) {
+      draft.products = draft.products.map(function (p) {
+        if (p.id !== editingId) return p;
+        return { id: p.id, name: name, price: price, category: cat, image: pendingImage || '' };
+      });
+    } else {
+      draft.products.push({ id: uid(), name: name, price: price, category: cat, image: pendingImage || '' });
+    }
+
+    markDirty();
+    renderProducts();
+    renderCats();
+    closeForm();
+    setPub('فيه تعديلات مش منشورة. اضغط «حفظ ونشر» عشان تظهر في المتجر.', 'busy');
+  });
+
+  /* ============================================================
+     واتساب
+     ============================================================ */
+  $('waNum').addEventListener('input', function () {
+    var d = digits(this.value);
+    if (this.value !== d) this.value = d;
+    draft.whatsapp = d;
+    markDirty();
+  });
+
+  /* ============================================================
+     حالة النشر
+     ============================================================ */
+  function markDirty() {
+    draft.dirty = true;
+    saveDraft();
+    updatePubState();
+  }
+  function updatePubState() {
+    if (draft.dirty) {
+      setPub('فيه تعديلات مش منشورة.', 'busy');
+    } else {
+      setPub(ghReady() ? 'كله متطابق مع المستودع.' : 'ظبط إعدادات GitHub الأول.', 'busy');
+    }
+  }
+
+  /* ============================================================
+     تحميل من المستودع
+     ============================================================ */
+  function parseMaybeArray(txt, fallback) {
+    var j = JSON.parse(txt);
+    if (Array.isArray(j)) return j;
+    if (j && typeof j === 'object') {
+      if (Array.isArray(j.products)) return j.products;
+      if (Array.isArray(j.categories)) return j.categories;
+    }
+    return fallback;
+  }
+
+  function pull(silent) {
+    if (!ghReady()) { setMsg($('pullMsg'), 'حفظ إعدادات GitHub الأول.', 'err'); return Promise.resolve(); }
+    if (draft.dirty && !silent && !confirm('عندك تعديلات مش منشورة. تحميل اللي في المستودع هيمسحها. أكمل؟')) {
+      return Promise.resolve();
+    }
+    setMsg($('pullMsg'), 'بنحمّل من المستودع...', 'busy');
+    return Promise.all([
+      ghGetFile('products.json').catch(function (e) { throw e; }),
+      ghGetFile('categories.json').catch(function () { return null; }),
+      ghGetFile('config.json').catch(function () { return null; })
+    ]).then(function (res) {
+      var prods = [], cats = [], cfg = {};
+      if (res[0]) { try { prods = parseMaybeArray(res[0].text, []); } catch (e) { throw new Error('products.json في المستودع مش JSON سليم.'); } }
+      if (res[1]) { try { cats = parseMaybeArray(res[1].text, []); } catch (e) { cats = []; } }
+      if (res[2]) { try { cfg = JSON.parse(res[2].text) || {}; } catch (e) { cfg = {}; } }
+
+      draft.products = prods.map(function (p, i) {
+        return {
+          id: p.id || ('p' + i + Date.now().toString(36)),
+          name: p.name || '',
+          price: Number(p.price) || 0,
+          category: p.category || '',
+          image: p.image || ''
+        };
+      });
+      draft.categories = cats.map(function (c) {
+        return typeof c === 'string' ? c : (c && (c.name || c.title)) || '';
+      }).filter(Boolean);
+      draft.whatsapp = digits(cfg.whatsapp || '');
+      draft.dirty = false;
+
+      $('waNum').value = draft.whatsapp;
+      saveDraft();
+      renderCats();
+      renderProducts();
+      updatePubState();
+      setMsg($('pullMsg'), 'اتحمّل: ' + draft.products.length + ' منتج و' + draft.categories.length + ' قسم.', 'ok');
+    }).catch(function (e) {
+      setMsg($('pullMsg'), e.message || 'التحميل فشل.', 'err');
+    });
+  }
+
+  $('pullBtn').addEventListener('click', function () { pull(false); });
+
+  /* ============================================================
+     حفظ ونشر
+     ============================================================ */
+  $('publishBtn').addEventListener('click', function () {
+    var btn = this;
+    if (!ghReady()) { setPub('لازم تدخل Token و owner و repo و branch وتحفظهم الأول.', 'err'); return; }
+    if (!draft.categories.length) { setPub('مفيش أقسام. ضيف قسم واحد على الأقل.', 'err'); return; }
+
+    var num = digits(draft.whatsapp || $('waNum').value);
+    if (!num) {
+      setPub('اكتب رقم الواتساب الأول — من غيره زرار «اطلب على واتساب» في المتجر مش هيشتغل.', 'err');
+      return;
+    }
+    if (num.length < 8 || num.length > 15) {
+      setPub('رقم الواتساب شكله مش مظبوط (لازم من 8 لـ 15 رقم بكود الدولة، بدون +).', 'err');
+      return;
+    }
+
+    btn.disabled = true;
+    var steps = [
+      ['products.json', draft.products, 'تحديث المنتجات من لوحة التحكم'],
+      ['categories.json', draft.categories, 'تحديث الأقسام من لوحة التحكم'],
+      ['config.json', { whatsapp: num, storeName: 'Lolo Store' }, 'تحديث إعدادات المتجر من لوحة التحكم']
+    ];
+    var done = 0;
+
+    var chain = Promise.resolve();
+    steps.forEach(function (s) {
+      chain = chain.then(function () {
+        setPub('بيرفع ' + s[0] + '... (' + (done + 1) + '/' + steps.length + ')', 'busy');
+        return ghPutJSON(s[0], s[1], s[2]).then(function () { done++; });
+      });
+    });
+
+    chain.then(function () {
+      draft.dirty = false;
+      draft.whatsapp = num;
+      saveDraft();
+      setPub('تم النشر ✅ الملفات بقت على GitHub. استنى من دقيقة لدقيقتين وصفحة المتجر هتتحدث (لو مفيش تغيير، اعمل Refresh).', 'ok');
+      updatePubState2();
+    }).catch(function (e) {
+      setPub(e.message || 'النشر فشل.', 'err');
+    }).then(function () {
+      btn.disabled = false;
+    });
+  });
+
+  function updatePubState2() {
+    var el = $('pubMsg');
+    if (!draft.dirty && el.textContent.indexOf('تم النشر') === 0) return;
+    updatePubState();
+  }
+
+  /* ============================================================
+     بدء التشغيل
+     ============================================================ */
+  showLock();
+})();
+</script>
 </body>
 </html>
