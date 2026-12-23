@@ -287,6 +287,7 @@
 
   var editingId = null;     // المنتج اللي بنعدله
   var pendingImage = '';    // مسار الصورة المرفوعة للمنتج اللي بنعدله
+  var uploadingImage = false; // فيه صورة بترفع دلوقتي
   var pendingPreviewUrl = '';
 
   var $ = function (id) { return document.getElementById(id); };
@@ -877,6 +878,7 @@
       this.value = '';
       return;
     }
+    uploadingImage = true;
     setMsg($('prodMsg'), 'بنجهز الصورة...', 'busy');
     compressImage(file).then(function (blob) {
       if (pendingPreviewUrl) URL.revokeObjectURL(pendingPreviewUrl);
@@ -887,10 +889,12 @@
       return blobToB64(blob).then(function (b64) {
         return ghPutFile(path, b64, 'إضافة صورة منتج').then(function () {
           pendingImage = path;
+          uploadingImage = false;
           setMsg($('prodMsg'), 'الصورة اترفعت ✅', 'ok');
         });
       });
     }).catch(function (e) {
+      uploadingImage = false;
       setMsg($('prodMsg'), e.message || 'رفع الصورة فشل.', 'err');
     });
   });
@@ -903,6 +907,7 @@
     var price = Number(priceRaw);
     var cat = $('pCat').value;
 
+    if (uploadingImage) { setMsg($('prodMsg'), 'استنى لحد ما يقول «الصورة اترفعت ✅» وبعدها احفظ.', 'err'); return; }
     if (!name) { setMsg($('prodMsg'), 'اكتب اسم المنتج.', 'err'); return; }
     if (priceRaw === '' || !isFinite(price) || price < 0) { setMsg($('prodMsg'), 'اكتب سعر صحيح.', 'err'); return; }
     if (!cat) { setMsg($('prodMsg'), 'اختار قسم (ضيف قسم من فوق لو القائمة فاضية).', 'err'); return; }
@@ -1024,6 +1029,23 @@
       return;
     }
 
+    if (!draft.products.length) {
+      setPub('بنتأكد من المستودع الأول...', 'busy');
+      ghGetFile('products.json').then(function (r) {
+        var n = 0;
+        if (r) { try { n = parseMaybeArray(r.text, []).length; } catch (e) { n = 0; } }
+        if (n > 0) {
+          setPub('اللستة عندك فاضية، بس المتجر فيه ' + n + ' منتج. اضغط «تحميل اللي في المستودع» الأول — كده النشر مش هيمسح منتجاتك.', 'err');
+        } else {
+          doPublish(btn, num);
+        }
+      }).catch(function () { setPub('معرفتش أتأكد من المستودع. جرّب تاني، أو اضغط «تحميل اللي في المستودع» الأول.', 'err'); });
+      return;
+    }
+    doPublish(btn, num);
+  });
+
+  function doPublish(btn, num) {
     btn.disabled = true;
     var steps = [
       ['products.json', draft.products, 'تحديث المنتجات من لوحة التحكم'],
@@ -1051,7 +1073,7 @@
     }).then(function () {
       btn.disabled = false;
     });
-  });
+  }
 
   function updatePubState2() {
     var el = $('pubMsg');
