@@ -1,16 +1,1 @@
-[
-  {
-    "id": "p-demo-1",
-    "name": "فستان سمر صيفي",
-    "price": 750,
-    "category": "لبس حريمي",
-    "image": "demo-1.jpg"
-  },
-  {
-    "id": "p-demo-2",
-    "name": "شنطة كتف جلد",
-    "price": 450,
-    "category": "شنط",
-    "image": ""
-  }
-]
+[]
