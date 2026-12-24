@@ -364,10 +364,21 @@
     if (digits.indexOf('00') === 0) digits = digits.slice(2);
     return digits;
   }
-  function waHref(name, price) {
+  function absUrl(path) {
+    var s = String(path === undefined || path === null ? '' : path).trim();
+    if (!s) return '';
+    if (/^https?:\/\//i.test(s)) return s;
+    var origin = (typeof location !== 'undefined' && location.origin && /^https?:/i.test(location.origin))
+      ? location.origin
+      : 'https://lolostore-eg.vercel.app';
+    return origin.replace(/\/+$/, '') + '/' + s.replace(/^\.?\/+/, '');
+  }
+  function waHref(name, price, image) {
     var num = waNumber();
     if (!num) return null;
     var msg = 'عايز أطلب: ' + name + ' - السعر: ' + money(price) + ' جنيه';
+    var pic = absUrl(image);
+    if (pic) msg += '\nصورة المنتج: ' + pic;
     return 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
   }
   function waIcon() {
@@ -421,7 +432,7 @@
     if (!p) return;
 
     var name = String(p.name || 'منتج');
-    var href = waHref(name, p.price);
+    var href = waHref(name, p.price, p.image);
 
     var box = document.createElement(href ? 'a' : 'div');
     box.className = 'banner';
@@ -517,7 +528,7 @@
       price.appendChild(el('span', 'cur', 'جنيه'));
       body.appendChild(price);
 
-      var href = waHref(name, p.price);
+      var href = waHref(name, p.price, p.image);
       var a = document.createElement('a');
       a.className = 'order';
       if (href) {
