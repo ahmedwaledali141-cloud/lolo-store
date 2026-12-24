@@ -373,10 +373,24 @@
       : 'https://lolostore-eg.vercel.app';
     return origin.replace(/\/+$/, '') + '/' + s.replace(/^\.?\/+/, '');
   }
+  function waName(name) {
+    var s = String(name === undefined || name === null ? '' : name);
+    var out = '';
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c >= 0xD800 && c <= 0xDBFF) { i++; continue; }
+      if (c === 0xFE0F || c === 0xFE0E || c === 0x200D || c === 0x20E3) continue;
+      if (c >= 0x2600 && c <= 0x27BF) continue;
+      if (c >= 0x2B00 && c <= 0x2BFF) continue;
+      if (c === 0x00A0) { out += ' '; continue; }
+      out += s.charAt(i);
+    }
+    return out.replace(/\s{2,}/g, ' ').trim();
+  }
   function waHref(name, price, image) {
     var num = waNumber();
     if (!num) return null;
-    var msg = 'عايز أطلب: ' + name + ' - السعر: ' + money(price) + ' جنيه';
+    var msg = 'عايز أطلب: ' + waName(name) + ' - السعر: ' + money(price) + ' جنيه';
     var pic = absUrl(image);
     if (pic) msg += '\nصورة المنتج: ' + pic;
     return 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
