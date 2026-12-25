@@ -340,6 +340,22 @@
     if (text !== undefined && text !== null) n.textContent = text;
     return n;
   }
+  // الحروف المكسورة (نص إيموجي ضاع نصفه) بتوقف encodeURIComponent، فبننضفها هنا
+  function safeText(s) {
+    var str = String(s === undefined || s === null ? '' : s);
+    var out = '';
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c >= 0xD800 && c <= 0xDBFF) {
+        var d = str.charCodeAt(i + 1);
+        if (d >= 0xDC00 && d <= 0xDFFF) { out += str.charAt(i) + str.charAt(i + 1); i++; }
+        continue;
+      }
+      if (c >= 0xDC00 && c <= 0xDFFF) continue;
+      out += str.charAt(i);
+    }
+    return out;
+  }
   function money(v) {
     var n = Number(v);
     if (!isFinite(n)) return String(v === undefined || v === null ? '' : v);
@@ -374,7 +390,7 @@
     return origin.replace(/\/+$/, '') + '/' + s.replace(/^\.?\/+/, '');
   }
   function waName(name) {
-    var s = String(name === undefined || name === null ? '' : name);
+    var s = safeText(name);
     var out = '';
     for (var i = 0; i < s.length; i++) {
       var c = s.charCodeAt(i);
@@ -445,7 +461,7 @@
     var p = featureProduct();
     if (!p) return;
 
-    var name = String(p.name || 'منتج');
+    var name = safeText(p.name || 'منتج');
     var href = waHref(name, p.price, p.image);
 
     var box = document.createElement(href ? 'a' : 'div');
@@ -511,10 +527,11 @@
     }
 
     items.forEach(function (p, idx) {
+      try {
       var card = el('article', 'card');
       card.style.animationDelay = Math.min(idx * 45, 270) + 'ms';
 
-      var name = String(p.name || 'منتج');
+      var name = safeText(p.name || 'منتج');
       var img = p.image ? String(p.image) : '';
 
       var thumb;
@@ -560,6 +577,7 @@
 
       card.appendChild(body);
       gridEl.appendChild(card);
+      } catch (e) { /* منتج واحد بايظ مايوقفش باقي الشبكة */ }
     });
   }
 
