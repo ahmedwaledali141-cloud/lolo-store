@@ -594,38 +594,90 @@
     });
   }
 
+  function sleep(ms) {
+    return new Promise(function (res) { setTimeout(res, ms); });
+  }
+
+  // محاولة تانية وتالتة قبل ما نعتبر التحميل فشل (نت الموبايل بيقطع لحظات)
+  function getJSONRetry(path) {
+    var waits = [500, 1200];
+    function attempt(i) {
+      return getJSON(path).catch(function (err) {
+        if (i >= waits.length) throw err;
+        return sleep(waits[i]).then(function () { return attempt(i + 1); });
+      });
+    }
+    return attempt(0);
+  }
+
+  /* ---------- كاش محلي ---------- */
+  var CACHE_KEY = 'lolo:data:v1';
+
+  function readCache() {
+    try {
+      var raw = window.localStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || !Array.isArray(o.products) || !o.products.length) return null;
+      return o;
+    } catch (e) { return null; }
+  }
+
+  function writeCache(products, categories, config) {
+    try {
+      window.localStorage.setItem(CACHE_KEY, JSON.stringify({
+        t: Date.now(), products: products, categories: categories, config: config
+      }));
+    } catch (e) { /* التخزين ممكن يكون مقفول */ }
+  }
+
+  function applyData(products, categories, config) {
+    state.products = products.filter(function (p) { return p && typeof p === 'object'; });
+    state.categories = categories;
+    state.config = config;
+
+    // أي قسم مستخدم في منتج ومش موجود في categories.json، بنضيفه في الآخر
+    // عشان المنتج مايبقاش مستخبي من الشرايط
+    var seen = {};
+    state.categories.forEach(function (c) { seen[c] = 1; });
+    state.products.forEach(function (p) {
+      var c = String(p.category || '').trim();
+      if (c && !seen[c]) { seen[c] = 1; state.categories.push(c); }
+    });
+
+    if (!waNumber()) {
+      showStatus('رقم واتساب المتجر لسه مش متظبط، فزرار الطلب مش هيشتغل. يتظبط من لوحة التحكم (config.json).', true);
+    }
+
+    renderBanner();
+    renderCats();
+    renderGrid();
+    watchTabs();
+  }
+
   function boot() {
     skeletons();
     Promise.all([
-      getJSON('products.json'),
-      getJSON('categories.json').catch(function () { return []; }),
-      getJSON('config.json').catch(function () { return {}; })
+      getJSONRetry('products.json'),
+      getJSONRetry('categories.json').catch(function () { return []; }),
+      getJSONRetry('config.json').catch(function () { return {}; })
     ]).then(function (res) {
-      state.products = asArray(res[0]).filter(function (p) { return p && typeof p === 'object'; });
-      state.categories = asCats(res[1]);
-      state.config = (res[2] && typeof res[2] === 'object') ? res[2] : {};
-
-      // أي قسم مستخدم في منتج ومش موجود في categories.json، بنضيفه في الآخر
-      // عشان المنتج مايبقاش مستخبي من الشرايط
-      var seen = {};
-      state.categories.forEach(function (c) { seen[c] = 1; });
-      state.products.forEach(function (p) {
-        var c = String(p.category || '').trim();
-        if (c && !seen[c]) { seen[c] = 1; state.categories.push(c); }
-      });
-
-      if (!waNumber()) {
-        showStatus('رقم واتساب المتجر لسه مش متظبط، فزرار الطلب مش هيشتغل. يتظبط من لوحة التحكم (config.json).', true);
-      }
-
-      renderBanner();
-      renderCats();
-      renderGrid();
-      watchTabs();
+      var products = asArray(res[0]).filter(function (p) { return p && typeof p === 'object'; });
+      if (!products.length) throw new Error('empty products');
+      var categories = asCats(res[1]);
+      var config = (res[2] && typeof res[2] === 'object') ? res[2] : {};
+      writeCache(products, categories, config);
+      applyData(products, categories, config);
     }).catch(function () {
+      var cached = readCache();
+      if (cached) {
+        applyData(cached.products, asCats(cached.categories), (cached.config && typeof cached.config === 'object') ? cached.config : {});
+        showStatus('بتشوف آخر نسخة محفوظة — النت كان قاطع شوية.', false);
+        return;
+      }
       gridEl.textContent = '';
       secCount.textContent = '';
-      showStatus('مش قادر أقرا المنتجات. الصفحة لازم تتفتح من لينك GitHub Pages (مش من الملف على الجهاز)، وملف products.json لازم يكون جانب index.html.', true);
+      showStatus('النت قطع شوية — اسحب الصفحة لتحت وحاول تاني.', true);
     });
   }
 
